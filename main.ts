@@ -10,14 +10,14 @@ const scriptDir = dirname(fileURLToPath(import.meta.url));
 void scriptDir;
 
 function resolveOutputPath(): string {
-  const envDir = process.env.MAKEFUN_OUTPUT_DIR;
-  if (envDir) {
-    return join(envDir, "entry.txt");
+  const makefunDir = process.env.MAKEFUN_OUTPUT_DIR;
+  if (makefunDir) {
+    return join(makefunDir, "entry.txt");
   }
 
-  const envPath = process.env.OUTPUT_PATH;
-  if (envPath) {
-    return envPath;
+  const outputPath = process.env.OUTPUT_PATH;
+  if (outputPath) {
+    return outputPath;
   }
 
   const arg = process.argv[2];
